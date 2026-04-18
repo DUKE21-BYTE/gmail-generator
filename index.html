@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gmail Generator Pro</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="glass-container">
+      <header>
+        <h1>Gmail <span>Generator</span></h1>
+        <p>Instantly generate thousands of valid Gmail aliases pointing to the same inbox.</p>
+      </header>
+
+      <main>
+        <div class="input-group">
+          <label for="emailInput">Base Gmail Address</label>
+          <input type="email" id="emailInput" placeholder="your.name@gmail.com" />
+        </div>
+        
+        <div class="input-group">
+          <label for="amountInput">Amount to Generate</label>
+          <input type="number" id="amountInput" value="100" min="1" max="50000" />
+          <p class="helper-text" id="maxComboText">Maximum combinations: 0</p>
+        </div>
+
+        <div class="options-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="useDots" checked />
+            <span class="custom-checkbox"></span>
+            Include Dots Permutations (my.email@...)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="usePlus" checked />
+            <span class="custom-checkbox"></span>
+            Include +Number Combinations (myemail+1@...)
+          </label>
+        </div>
+
+        <button id="generateBtn" class="primary-btn">Generate Aliases</button>
+
+        <div id="results" class="results-container hidden">
+          <div class="results-header">
+            <h2>Generated Aliases (<span id="countDisplay">0</span>)</h2>
+            <button id="copyAllBtn" class="secondary-btn">Copy All</button>
+            <button id="downloadBtn" class="secondary-btn">Download .txt</button>
+          </div>
+          <textarea id="outputArea" readonly></textarea>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
